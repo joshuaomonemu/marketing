@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Hub | Mobile Home</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet">
+    <!-- Custom Design CSS -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .hero-section { height: 420px; position: relative; overflow: hidden; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.7)); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 24px 48px; color: white; }
+        .product-card-scroll { min-width: 180px; }
+        .category-card-home { height: 192px; position: relative; border-radius: 1rem; overflow: hidden; cursor: pointer; }
+        .category-overlay { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)); display: flex; align-items: flex-end; padding: 16px; color: white; font-weight: 700; font-size: 1.125rem; }
+        .bottom-nav { border-top: 1px solid var(--bs-border-color); backdrop-filter: blur(20px); background: rgba(245, 246, 248, 0.9); border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+        [data-bs-theme="dark"] .bottom-nav { background: rgba(16, 22, 34, 0.9); }
+    </style>
+</head>
+<body class="bg-light dark:bg-dark">
+    <div class="mobile-container mx-auto pb-5 border-start border-end border-secondary border-opacity-10">
+        <!-- Header -->
+        <header class="sticky-top-nav bg-body bg-opacity-75 backdrop-blur-md border-bottom p-3 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link p-1 text-body"><span class="material-symbols-outlined fs-2">menu</span></button>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="text-primary" style="width: 24px;">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+                            <path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <span class="fw-extrabold text-uppercase tracking-tight fs-5">Fashion Hub</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button id="themeToggle" class="btn btn-link p-2 text-body position-relative">
+                    <span class="material-symbols-outlined fs-2">notifications</span>
+                    <span class="position-absolute top-0 end-0 translate-middle-y mt-2 me-2 p-1 bg-success border border-white rounded-circle" style="width: 8px; height: 8px;"></span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-body p-2" data-bs-toggle="dropdown"><span class="material-symbols-outlined fs-2">currency_exchange</span></button>
+                    <div class="dropdown-menu dropdown-menu-end p-3">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="currency-toggle" id="currNGN" value="NGN" checked>
+                            <label class="form-check-label small fw-bold" for="currNGN">NGN (₦)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="currency-toggle" id="currGBP" value="GBP">
+                            <label class="form-check-label small fw-bold" for="currGBP">GBP (£)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow-1">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="position-absolute inset-0 bg-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-jFGZHnCRZPGY4G3ZM7S5shyTedGP22rhEk16C3kZTE4JSvgAmzCgtDU3QvfLJ13x-Y-5ZKZovp5XH_8bnGVt_0r8jUqJtc3glFDZ7rA9wJUL_9ludPQyNY339THHLDL4QS7eFhEDYuhWCP1uGMHc2dTNmfLPvG0N_gMSlh9KS6AooooizkgoSfVRAD5VsvJo29maodDhPtWRllu1V1ol4z8A6cbnBDU8k7VmK52AK_zWLzoBefkuEjsfEd9Wa9xRldzONOYLVGE'); background-size: cover; background-position: center;"></div>
+                <div class="hero-overlay">
+                    <h1 class="fw-extrabold display-5 mb-2">Elevate Your Style.</h1>
+                    <p class="fs-5 mb-4 opacity-75">Global Trends, Local Delivery to UK & Nigeria.</p>
+                    <a href="catalogue.html" class="btn btn-primary-blue py-3 fw-bold rounded-xl text-white">Shop Now</a>
+                </div>
+            </section>
+
+            <!-- Trust Bar -->
+            <section class="d-flex justify-content-between px-3 py-3 bg-body-tertiary border-bottom">
+                <div class="d-flex align-items-center gap-1">
+                    <span class="material-symbols-outlined text-success fs-6">verified_user</span>
+                    <span class="fw-bold text-uppercase tracking-wider opacity-50" style="font-size: 8px;">Secure Payments</span>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <span class="material-symbols-outlined text-success fs-6">local_shipping</span>
+                    <span class="fw-bold text-uppercase tracking-wider opacity-50" style="font-size: 8px;">Fast Delivery</span>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <span class="material-symbols-outlined text-success fs-6">public</span>
+                    <span class="fw-bold text-uppercase tracking-wider opacity-50" style="font-size: 8px;">UK & NG Shipping</span>
+                </div>
+            </section>
+
+            <!-- Trending Now -->
+            <section class="py-4">
+                <div class="d-flex align-items-center justify-content-between px-4 mb-3">
+                    <h2 class="h5 fw-extrabold m-0">Trending Now</h2>
+                    <a href="catalogue.html" class="text-primary-blue fw-bold small text-decoration-none">View All</a>
+                </div>
+                <div class="d-flex gap-3 overflow-x-auto px-4 pb-2 no-scrollbar">
+                    <!-- Product 1 -->
+                    <div class="product-card-scroll">
+                        <div class="position-relative aspect-3-4 rounded-xl overflow-hidden mb-2 bg-secondary bg-opacity-10">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQOsfLeI67D6qv65tdTrlQXawkMCXWsZtsvOKrxHgJ8ulNLnrgezFwyhruV2VYigUQwrIQuKyJN5d0Ep28k8huVfB7O96wVEy2LJp-_JEydHXPMjjm_6d48vjilCHMXQBp_10DyCWzQ--x2tQsI6Cy-aY_Z9KdrSNCsOUmiZKVCn53HfQlGUcIzJ0rSQdYgYC9UHS5SchGEyTix0YoTNcflvf7GNDVuJyoUbXkfPJxeGMFNJazgEzbf_Xoe1E1tOC5dO1U65-4qiA" class="w-100 h-100 object-fit-cover" alt="Agbada">
+                            <span class="position-absolute top-0 start-0 m-2 badge bg-success rounded-pill fw-bold" style="font-size: 8px;">NEW</span>
+                            <button class="position-absolute bottom-0 end-0 m-2 btn btn-white btn-sm rounded-circle shadow p-1"><span class="material-symbols-outlined text-primary">add_shopping_cart</span></button>
+                        </div>
+                        <h3 class="fw-bold fs-6 mb-1 text-truncate">Modern Silk Agbada</h3>
+                        <p class="text-muted small fw-bold m-0" data-price-ngn="45000" data-price-gbp="45">₦45,000</p>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="product-card-scroll">
+                        <div class="position-relative aspect-3-4 rounded-xl overflow-hidden mb-2 bg-secondary bg-opacity-10">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmI65yF9flkzwiWEF8Djr_YTqOF5ZdMPnNTff5TzcDU3Pal7QThjpgdsPj_I6JK7I-H1MdhZK1GCkMmfN9x1NAPZKEsrSbuo1QGegaig71ttkA0yTpcfbUhzUOh2btgJHQkoPr4r1OaTDVxtvNvw855FkPLJY3fkgNDJvKTvaLhI_JpwRKdU_OFTGYNpnbbONViJF5ku7DepSybKE7BsfdBH3SMTGfjy_8k-MYBBSIrF3_ovTGJFTkPc3T8wxFQv3R72aApe2XDg8" class="w-100 h-100 object-fit-cover" alt="Overcoat">
+                            <button class="position-absolute bottom-0 end-0 m-2 btn btn-white btn-sm rounded-circle shadow p-1"><span class="material-symbols-outlined text-primary">add_shopping_cart</span></button>
+                        </div>
+                        <h3 class="fw-bold fs-6 mb-1 text-truncate">Wool Blend Overcoat</h3>
+                        <p class="text-muted small fw-bold m-0" data-price-ngn="120000" data-price-gbp="120">₦120,000</p>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="product-card-scroll">
+                        <div class="position-relative aspect-3-4 rounded-xl overflow-hidden mb-2 bg-secondary bg-opacity-10">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4ulmMwmNkfYPptTTVIAnTT5IblZsria_pvWD03C9dJoNKCl9fOONYZQgNM8ey_IouPawh-yRCBJBOs8tatvgxzYtrwdtmr-fZr2HkMbY0wY3XrynslwDgZf6Ppxe2U96GEx5ZT2gdvWWv4Ugpzb9cq2qOUZalKNZBwA0YHa6BHqbA8uEqkfg8YnqPqUI7VOcLA80NBVi6Vigwnp-PRes5UORS-VH05GfyDWObp1ItPZDjOb4bB00FdQ3sqFuL52uEWOjUGlDd3NU" class="w-100 h-100 object-fit-cover" alt="Graphic Tee">
+                            <button class="position-absolute bottom-0 end-0 m-2 btn btn-white btn-sm rounded-circle shadow p-1"><span class="material-symbols-outlined text-primary">add_shopping_cart</span></button>
+                        </div>
+                        <h3 class="fw-bold fs-6 mb-1 text-truncate">Essential Graphic Tee</h3>
+                        <p class="text-muted small fw-bold m-0" data-price-ngn="15000" data-price-gbp="15">₦15,000</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Shop By Category -->
+            <section class="py-4 px-4">
+                <h2 class="h5 fw-extrabold mb-4">Shop by Category</h2>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="category-card-home" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuActJE1DATf5cbjmRAHrjrUbBX41o6HMelaNnXzNUVo4w3BpXggSZOZtAIzIn2jp7poses_-x8L6Qty3JyMMOUbef3dHG8H-aCeftiB5Z4OK831d6GjPU8rzdqNMjulJrF5PCbY3NDr0dJ9KjXujfZHQEWK9_CYGw4SbpkhWjNs6hTVKs3kChtHQeMj-OlWNgRFp65DEjFBqJDAfQfsJDVvr9EicxJ9xh1KkYWkZvrwnTarYUYSBGyouIG9cNtKioMeW1LDgKY3rLs'); background-size: cover; background-position: center;">
+                            <div class="category-overlay">Men</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="category-card-home" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiFmtQe2Ir75oNlMIJZde7P09QQupP3ellKMsSk9BIQuZmfuaYqFybF0jU3U6QZh5XYL87UkJLNYMKWrbjC6Agjb88ZUMgXMeCRs5bdwecfxJSwjfaoFXk7acKNcMLm-NBGCDOT4-zSE8ZwmO6eG1rjfjcZ-qYtXqSRTkhJ18-EC9Y-gdrSFF6nGdg1szESyj-0OAQSPPJOvymh6VYMgZOAesuuoWIIAqDdDOqQUQFiXOKyvCPsCRjIV_BI0PD5t7WntvYfM96rtA'); background-size: cover; background-position: center;">
+                            <div class="category-overlay">Women</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="category-card-home" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4BEq36wQ2KzcuFKDzbdM29Q9E5pGaSgPYHJ0CTDIvPDHiV7yhB_0z9XsqrNYSfuhmC5u5qKhg8aqzL5mT8TtIjZcVXmuBoenAJIe4XTO9ryfy5li14SqgkA3wFtpwjRcT9I2_bxq0mmc7EI_w91z1jc7e1SaLdZed_eSxeuh5M5TBDvbBtuq-DPwgKORry8WW9e_DWvcmbjAm0O_pvj0w4Yyp1h4tCr9uiy9Cc8j7hvLODFFZYAGiPXo_MPSzlRqm-0Y85a5Qz5U'); background-size: cover; background-position: center;">
+                            <div class="category-overlay">Accessories</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="category-card-home" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAw3Huo45d_vLSAWGPNDeuLD2_2DqWM0akkHIpZKx9oSJK6xRfpkh9Q2b3vqg9QoM-3N7gExCV2ZWGGce847qYEkPjE0vEV_kYuxj6j8zXIKBf56LOFA0ZhnZRuAdjj0ArjOpRPpybl87bbnpIc44JuenLeCAO7Yh1WVHVedXOF73-l7yM7i3QUbU-IYnPcEdVrFJL66I4GOW8b5sYjr4NAUQ0kp83QSVHvFic4ei1ygtJScCuQ7on7ZQSm_0nSNOiKa66J4Fm-mvc'); background-size: cover; background-position: center;">
+                            <div class="category-overlay">New Arrivals</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter/Trust -->
+            <section class="mx-4 my-5 p-5 bg-primary-blue bg-opacity-10 rounded-3xl border border-primary-blue border-opacity-20 text-center">
+                <span class="material-symbols-outlined text-primary-blue fs-1 mb-2">verified</span>
+                <h3 class="fw-extrabold h5 mb-2">Peace of Mind Shopping</h3>
+                <p class="small text-muted mb-4">Secured by Stripe (UK) & Paystack (NG). Genuine quality, verified styles.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGF6PCZ7hByYNsEI4SzHAEQW74hff1fZ0UIEPXn3Ayc0Yjo20p3EbpR5Qv6Q78yzW0WBm3zDGn1ZH-lzUuORS_7W-a7_ndnFM0ODjPcX2eLoMqSDSPqdz6iou2KudDWzKWHBgxItgKMT8LCa5V-KrmPz8DtVfojv3bhmPWg3BdZEoZISidi55K7BwFEz-hTbXrJtuk49VH73FLKij0q5V8R-6lquzpyRC-7iKjUzY6D6oJ1zGGRwO69vTKKQr3UFdk5R3uolxL8RM" alt="Stripe" height="16" class="grayscale brightness-200">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5tTy3tM845JSwvoawP8yUomN--Lvgqj6NSabCEsksCiRle0niiIcWAWrCx2nIUNvofUDMrQB8h7KZA2Ll-dKUffTtpZv33HByzRdED_n0OqJGPxOv9sf8E_p1P5kKPElpSw0_8CymPNEZfduGqYBnL0UmnAuU88Vru0GPY-eLUuaLlI-fs_M5XjPySe3gb3i0aZ33Hq6s8Ny776mbcYBpFBOQNMXZMsfR58yRwriyrm0sICxwaIMczxAS7vyOS_SNF5D-k8hgJmw" alt="Paystack" height="16" class="grayscale brightness-200">
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="sticky-bottom-nav bottom-nav d-flex align-items-center justify-content-between px-5 py-3">
+            <button class="btn btn-link p-0 text-primary d-flex flex-column align-items-center gap-1 text-decoration-none">
+                <span class="material-symbols-outlined fs-2 fw-bold">home</span>
+                <span class="fw-bold" style="font-size: 10px;">Home</span>
+            </button>
+            <button class="btn btn-link p-0 text-secondary d-flex flex-column align-items-center gap-1 text-decoration-none">
+                <span class="material-symbols-outlined fs-2">search</span>
+                <span class="fw-bold" style="font-size: 10px;">Search</span>
+            </button>
+            <a href="cart.html" class="btn btn-link p-0 text-secondary d-flex flex-column align-items-center gap-1 text-decoration-none position-relative">
+                <span class="material-symbols-outlined fs-2">shopping_bag</span>
+                <span class="fw-bold" style="font-size: 10px;">Cart</span>
+                <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-primary" style="font-size: 8px;">2</span>
+            </a>
+            <a href="profile.html" class="btn btn-link p-0 text-secondary d-flex flex-column align-items-center gap-1 text-decoration-none">
+                <span class="material-symbols-outlined fs-2">person</span>
+                <span class="fw-bold" style="font-size: 10px;">Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

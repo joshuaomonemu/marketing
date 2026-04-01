@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Hub | Premium E-commerce</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet">
+    <!-- Custom Design CSS -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .header-main { background: var(--bs-body-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--bs-border-color); padding: 12px 24px; position: sticky; top: 0; z-index: 1000; }
+        .hero-section { padding: 32px 24px; max-width: 1280px; margin: 0 auto; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        @media (max-width: 991px) { .hero-grid { grid-template-columns: 1fr; } }
+        .hero-item { height: 600px; position: relative; overflow: hidden; border-radius: 1.5rem; }
+        .hero-img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.7s; }
+        .hero-item:hover .hero-img { transform: scale(1.05); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); display: flex; flex-direction: column; justify-content: flex-end; padding: 48px; color: white; }
+
+        .stat-box { padding: 24px; border: 1px solid var(--bs-border-color); border-radius: 1rem; height: 100%; transition: all 0.3s; }
+        .stat-box:hover { border-color: var(--primary-emerald); }
+
+        .category-card { aspect-ratio: 1/1; border-radius: 1rem; overflow: hidden; position: relative; border: 1px solid var(--bs-border-color); cursor: pointer; }
+        .cat-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+        .category-card:hover .cat-overlay { background: rgba(0,0,0,0.5); }
+        .cat-title { color: white; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; font-size: 1.125rem; }
+
+        .newsletter-section { background: var(--primary-deep); color: white; border-radius: 2rem; padding: 80px 48px; text-align: center; position: relative; overflow: hidden; }
+        [data-bs-theme="dark"] .newsletter-section { background: var(--primary-emerald); color: #0a0a0a; }
+
+        .search-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 0.5rem; margin-top: 4px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); display: none; z-index: 1010; }
+        .search-dropdown.show { display: block; }
+    </style>
+</head>
+<body>
+    <header class="header-main">
+        <div class="d-flex align-items-center justify-content-between max-w-1280 mx-auto">
+            <div class="d-flex align-items-center gap-5">
+                <a href="index.html" class="d-flex align-items-center gap-2 text-primary-deep text-decoration-none">
+                    <span class="material-symbols-outlined fs-2 fw-bold">shopping_bag</span>
+                    <h2 class="m-0 fs-5 fw-extrabold tracking-tight text-body">Fashion Hub</h2>
+                </a>
+                <nav class="d-none d-lg-flex align-items-center gap-4">
+                    <a href="catalogue.html" class="text-body text-decoration-none small fw-semibold opacity-75 hover-opacity-100">Men</a>
+                    <a href="catalogue.html" class="text-body text-decoration-none small fw-semibold opacity-75 hover-opacity-100">Women</a>
+                    <a href="catalogue.html" class="text-primary-deep text-decoration-none small fw-semibold">New Arrivals</a>
+                </nav>
+            </div>
+
+            <div class="flex-grow-1 mx-4 d-none d-md-block" style="max-width: 400px; position: relative;">
+                <div class="input-group has-icon-left">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" class="form-control border-0 bg-body-tertiary rounded-3 search-input" placeholder="Search brands, styles...">
+                </div>
+                <div class="search-dropdown"></div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button id="themeToggle" class="btn btn-link text-body p-2"><span class="material-symbols-outlined">dark_mode</span></button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-body text-decoration-none small fw-medium p-2" data-bs-toggle="dropdown">
+                        <span class="material-symbols-outlined">payments</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 200px;">
+                        <h6 class="dropdown-header px-0">Select Currency</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="currency-toggle" id="currNGN" value="NGN" checked>
+                            <label class="form-check-label small fw-bold" for="currNGN">NGN (₦)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="currency-toggle" id="currGBP" value="GBP">
+                            <label class="form-check-label small fw-bold" for="currGBP">GBP (£)</label>
+                        </div>
+                    </div>
+                </div>
+                <a href="cart.html" class="btn btn-link text-body p-2 position-relative">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary-deep" style="font-size: 8px;">2</span>
+                </a>
+                <a href="profile.html" class="ms-2" style="width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 1px solid var(--bs-border-color);">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf_Q_u3xFwOHAHmVPdWg1aGgY7_FEL5swDaBql5KSelkb6NgpGsh-sFGHyOpAMCxMQa5SId6FKUbIz3sMvlq1DzkohtiXY_E8ZL3Tct3N9Vo84_cBrmOS98_0WaWHCjSZpKEvpGGZ_gNY1BeSbMKYNhm5WJwM9BIqTtswHrCs8Df47RHzHfCeI5sMVTeJ9A4cadfU97byEJkJGpe9MxYmjw3M6TBhueX2LKypUgpUdMWF4k6KvD1FKGxoiv-DxeO-s7RN_yQcNZ3A" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-item">
+                    <div class="hero-img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBUoDmTj6PLkHnBGFo2e4Qg1V8q0FT39rREKa3PMY9iMWr2IpwIb3pB-8Y72B6Y-JlX_y0t5yo5Y25B2yFi25qchwu_LPWDgtlmQFt3E1-w4maC2ia3sV8h2jQLMAec6sJrv8C9OflFyCkTt3cy3reWZe8indolvjpT7oPGU0HIRpwEI-KlNYqbAM5rx7uo86HhOjNUO47CgXKBHpaR8VoIY_niJzxN15cWa886vgfdCvh_PukB1PVm25wBzM-ktEsl4Os8dZVw4yo');"></div>
+                    <div class="hero-overlay">
+                        <h3 class="display-6 fw-bold mb-4">The London Edit</h3>
+                        <a href="catalogue.html" class="btn btn-light fw-bold px-4 py-2 rounded-2 text-primary-deep" style="width: fit-content;">Shop Menswear</a>
+                    </div>
+                </div>
+                <div class="hero-item">
+                    <div class="hero-img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBh3CintxOTHik1n_V8oSCiJX-7noKlSr0_Pe97NL8FF08i-09coH5izQGfRa2vekel4TRS9j2hWu2tvYSB1Y-niQhVrdMSIXmMKziB8Jm4W6rtzSAupX0DrJfdQEjZ7-mcgga2zi13J62SKRCl12q85g2PLOfEPYD17_GyAdxI3pzcYx8bqrBsrEJoubqmUwCN5Cb6HTBYiyMYbizckbX75bNqGAdIqTqYUfwpMRn4C5SXkNnV6bLzroacD7hu8-KZcGTLj0pSes');"></div>
+                    <div class="hero-overlay">
+                        <h3 class="display-6 fw-bold mb-4">Lagos Luxury</h3>
+                        <a href="catalogue.html" class="btn btn-light fw-bold px-4 py-2 rounded-2 text-primary-deep" style="width: fit-content;">Shop Womenswear</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 py-4" style="max-width: 672px; margin: 48px auto 0;">
+                <h1 class="display-4 fw-extrabold tracking-tight mb-4 text-body">Fashion Without Borders</h1>
+                <p class="fs-5 text-secondary">Premium styles delivered from London to Lagos. Seamless payments, guaranteed authenticity, and express shipping.</p>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="container-fluid px-md-5 max-w-1280 mx-auto py-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-box d-flex align-items-start gap-4">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; background: rgba(16, 185, 129, 0.1); color: var(--primary-emerald);"><span class="material-symbols-outlined fs-2">verified_user</span></div>
+                        <div><h4 class="fw-bold fs-5 text-body m-0">Secure Payments</h4><p class="small text-secondary mt-2 mb-0">Pay in NGN or GBP with 100% encryption and local gateway support.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box d-flex align-items-start gap-4">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; background: rgba(23, 84, 207, 0.1); color: var(--primary-deep);"><span class="material-symbols-outlined fs-2">local_shipping</span></div>
+                        <div><h4 class="fw-bold fs-5 text-body m-0">Express Logistics</h4><p class="small text-secondary mt-2 mb-0">Fast-tracked UK-Nigeria shipping with real-time tracking.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box d-flex align-items-start gap-4">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; background: rgba(16, 185, 129, 0.1); color: var(--primary-emerald);"><span class="material-symbols-outlined fs-2">verified</span></div>
+                        <div><h4 class="fw-bold fs-5 text-body m-0">100% Authentic</h4><p class="small text-secondary mt-2 mb-0">Every item is verified by our luxury specialists before shipping.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop by Category -->
+        <section class="container-fluid px-md-5 max-w-1280 mx-auto py-5">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <h2 class="fs-3 fw-bold tracking-tight text-body m-0">Shop by Category</h2>
+                <a href="catalogue.html" class="text-primary-deep fw-bold text-decoration-none small d-flex align-items-center gap-1">View All <span class="material-symbols-outlined fs-6">arrow_forward</span></a>
+            </div>
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="category-card">
+                        <div class="hero-img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCdo2YLHWlaADR3lRjX_Rpkx1NWDmpKryOBdu3V__4V_pIXDLMIZ8gSh3rj3PYg-euOseqmpto0AXZWmcJx6A5KFhKmHvULQPvfn5Z5HfTIIs8BSGvI0OjMJcTEZFWP3UlqNoFFpO6E_AS-XfxQtCRTgxPb4kEV_PG0Jwq0VZ2__uISc2D3aYVBwUfp6uWy5ibbev5DKLJJZGGSksuZsNPTaNIHWSK-iRH18SL5CPeU5bgy7GQFkA4uka6Tkv32HkykNpQUwaIho4');"></div>
+                        <div class="cat-overlay">
+                            <span class="cat-title">Footwear</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="category-card">
+                        <div class="hero-img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAw1YjV0Hv2eZSkhO_ThEQO4CoTcTFQtMlzpfw8RNyIKRAHHHuT2cK1E8UtjuGFpCWflT7tWxQ5Mc4zxfJbjDa3wK8FE9-5K2zxGAfpxcx7JFRG-IrpfqF8qasa66R-q38UEiU9TAIValU1ABs3kbkvud8g1pM-qjXOGiT9cosTz0BI54F4URV-OIsHVRj6y2o_d0PfDigmod50XyO0wEXbPRozaxVJII0B-7IbR6ckJJ0ECeOAooRJZHnWc9BGo3XzxeIKhTgpq8E');"></div>
+                        <div class="cat-overlay">
+                            <span class="cat-title">Accessories</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="category-card">
+                        <div class="hero-img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqoFqtWth2UpYD6GpPuMqsvJJikoiN_Uwdbrhw3gl3xVhc5m3-crLX-NcCEaYNuRQhbOHHxKVNXge2Drty3Kwkv0kpcsf7RGZxH-iQcdW3ZgK0tEJYKfCUcmxZbquSXCBXmTCRowzhyTAtYWrlqZwqMe9giDZy-CuT6Vt6dZsU0_sgwxRlxSSbhXsWdexFjOvfoiuWR48Jnsi02jRgOSwyZVdqgVzo8cmddMDW4Iw7G3_dZ2uuD-Qglfh-nPlBz2Z-sl6VUGKQxHM');"></div>
+                        <div class="cat-overlay">
+                            <span class="cat-title">Bags</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="category-card">
+                        <div class="hero-img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAeAZRNwv_3fhWhea2q9-GQ1PyOwPnMPVvMxl8Sg_R3qtT34W7nS3qknsB5Cdc1cgWGOgPTBRC70xAKQqZVS4aPjoCdthHWS87aJiTfFmjH6pfYgK3q3QgTcj9hildHrNcnObx5HFtwQfQKj0x01_cbF-PBgxARYTBu_gb2hFm7ClKPiFUXtB40XXotZO8fHSfj7GSh61b8Fh0J7Elm5GktgsN2efK9OzZrgQOKqQIhbjXVGvYE9cCQ2ztjf-LsGkNoV-GHw43_fEg');"></div>
+                        <div class="cat-overlay">
+                            <span class="cat-title">Outerwear</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section class="bg-body-tertiary py-5 overflow-hidden">
+            <div class="container-fluid px-md-5 max-w-1280 mx-auto">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h2 class="fs-3 fw-bold tracking-tight text-body m-0">Trending Items</h2>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-secondary rounded-circle p-2" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5">chevron_left</span></button>
+                        <button class="btn btn-outline-secondary rounded-circle p-2" style="width: 40px; height: 40px;"><span class="material-symbols-outlined fs-5">chevron_right</span></button>
+                    </div>
+                </div>
+                <div class="d-flex gap-4 overflow-x-auto pb-4" style="scrollbar-width: none; -ms-overflow-style: none;">
+                    <!-- Product Card 1 -->
+                    <div class="flex-shrink-0" style="width: 280px;">
+                        <div class="position-relative ratio ratio-3x4 rounded-4 overflow-hidden mb-3 group" style="--bs-aspect-ratio: 133%;">
+                            <div class="position-absolute inset-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPAY2XzlPQwkSU6YWYf_o4vUnSSbS0ZZ1_cyqItsog-pKrTtwQ-IbsWaHQEl5i48TXvCN_GjWvSqJ110sJB7HTqvkFoUKv8c8RgOUyoC8c6904QDRg21RbHXfgYSYgB_8J_ASd9gdIYhjIWUbrlVCMJ_BuNPDEpmC8Bclqv60FzFDUwVWCQd264DXInIcp1uT0Hf7eKIFbo8TVsBCUli8PuKPkyQpoWxlTtX-o7lp-hUK2WtoEeJcMXN6uQSsh26yBkKLZWkNWbGo'); background-size: cover; background-position: center;"></div>
+                            <button class="position-absolute top-0 end-0 m-3 btn btn-light btn-sm rounded-circle p-2 shadow-sm"><span class="material-symbols-outlined fs-6">favorite</span></button>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <h4 class="fs-6 fw-bold m-0">Tailored Linen Blazer</h4>
+                            <span class="text-primary-deep fw-bold small" data-price-ngn="162000" data-price-gbp="145">₦162,000</span>
+                        </div>
+                        <p class="text-secondary small mb-0">Heritage Collection</p>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div class="flex-shrink-0" style="width: 280px;">
+                        <div class="position-relative ratio ratio-3x4 rounded-4 overflow-hidden mb-3 group" style="--bs-aspect-ratio: 133%;">
+                            <div class="position-absolute inset-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrUsOd60v0tXwtWgS3uC5C7ZuZaPrFg5fmnv7X68uFIOrrmKpF2FC26WCFUGqX167I3iF3eE6NMYbOAlYZsfCa9PEG9dqZS4_ZZFSyQHa3MWnktlc_P74C1i8WHZCC5_qyeFiO56ZyIiilLD5iXJH-dnK9AERa8R2E99wtM7ueEoRRMRCcN6GZ-3gDHnvAznt21WPmo_UR9P3nCcB6M9H6gwpi0rfJdj2RVsjJsYdYL8VkA3I-dxTdg2UtJ4qBVlJMPRNcsnVcOJY'); background-size: cover; background-position: center;"></div>
+                            <button class="position-absolute top-0 end-0 m-3 btn btn-light btn-sm rounded-circle p-2 shadow-sm"><span class="material-symbols-outlined fs-6">favorite</span></button>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <h4 class="fs-6 fw-bold m-0">Embroidery Silk Gown</h4>
+                            <span class="text-primary-deep fw-bold small" data-price-ngn="235000" data-price-gbp="210">₦235,000</span>
+                        </div>
+                        <p class="text-secondary small mb-0">Premium Lagos Edition</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="container-fluid px-md-5 max-w-1280 mx-auto py-5 mb-5">
+            <div class="newsletter-section">
+                <h2 class="display-4 fw-extrabold mb-3 tracking-tight">Join the Fashion Hub</h2>
+                <p class="fs-5 opacity-75 mb-5" style="max-width: 512px; margin: 0 auto;">Subscribe for early access, exclusive UK & Nigeria shipping deals, and style tips.</p>
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center" style="max-width: 480px; margin: 0 auto;">
+                    <input type="email" class="form-control bg-white bg-opacity-10 border-0 text-inherit px-4 py-3 rounded-3" placeholder="Enter your email address">
+                    <button class="btn btn-light fw-bold px-5 py-3 rounded-3">Sign Up</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-5 border-top border-secondary border-opacity-10 py-5 px-md-5">
+        <div class="max-w-1280 mx-auto d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+            <div class="d-flex align-items-center gap-2 text-primary-deep">
+                <span class="material-symbols-outlined fs-3 fw-bold">shopping_bag</span>
+                <h2 class="m-0 fs-5 fw-extrabold text-body">Fashion Hub</h2>
+            </div>
+            <p class="text-secondary small m-0">© 2024 Fashion Hub Global. All rights reserved.</p>
+            <div class="d-flex gap-4">
+                <a href="#" class="text-secondary small text-decoration-none hover-text-primary">Privacy Policy</a>
+                <a href="#" class="text-secondary small text-decoration-none hover-text-primary">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

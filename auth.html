@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustWear | Secure Authentication</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet">
+    <!-- Custom Design CSS -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .nav-auth { border-bottom: 1px solid var(--bs-border-color); background: var(--bs-body-bg); }
+        .auth-container { max-width: 1280px; margin: 0 auto; padding: 64px 24px; }
+        .auth-card { background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 1rem; padding: 40px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+
+        .nav-tabs-auth { border-bottom: 1px solid var(--bs-border-color); display: flex; gap: 32px; margin-bottom: 32px; }
+        .nav-link-auth { background: transparent; border: none; padding: 16px 0; font-weight: 700; color: var(--text-muted); position: relative; font-size: 0.875rem; }
+        .nav-link-auth.active { color: var(--primary-trust); }
+        .nav-link-auth.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: var(--primary-trust); }
+
+        .social-btn { width: 100%; height: 56px; border-radius: 0.75rem; background: var(--bs-tertiary-bg); border: 1px solid var(--bs-border-color); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px; transition: all 0.2s; color: var(--bs-body-color); }
+        .social-btn:hover { background: var(--bs-secondary-bg); }
+
+        .trust-feature-card { background: var(--bs-tertiary-bg); border: 1px solid var(--bs-border-color); border-radius: 1rem; padding: 24px; height: 100%; }
+    </style>
+</head>
+<body>
+    <header class="nav-auth">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="d-flex align-items-center justify-content-between py-3">
+                <a href="index.html" class="d-flex align-items-center gap-2 text-primary-trust text-decoration-none">
+                    <div style="width: 32px; height: 32px;">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="w-100 h-100"><path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path></svg>
+                    </div>
+                    <h2 class="m-0 fs-5 fw-bold tracking-tight text-body">TrustWear</h2>
+                </a>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="themeToggle" class="btn btn-link text-body p-2"><span class="material-symbols-outlined">dark_mode</span></button>
+                    <button class="btn btn-primary-trust px-4 py-2 rounded-2 fw-bold small text-white" style="background-color: var(--primary-trust);">Help</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-container">
+        <div class="row g-5 align-items-start">
+            <!-- Auth Form -->
+            <div class="col-lg-5">
+                <div class="auth-card">
+                    <h1 class="fs-2 fw-black text-body mb-2">Welcome back</h1>
+                    <p class="text-secondary small mb-4">Access your cross-border fashion dashboard</p>
+
+                    <div class="nav-tabs-auth">
+                        <button class="nav-link-auth active">Sign In</button>
+                        <button class="nav-link-auth">Sign Up</button>
+                    </div>
+
+                    <button class="social-btn mb-4">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBHDrNvviZukRa9aOrgY1LKfSv2E3aL8-vvFA_viXBYd2GUyFsMwAISWmMNB_XCQ96-AadBAd8M2KxzyfF_fDzGJ2hFeLsgt4l1I3ftIT1aTCiZy6Pb7U_GBbSMW7Ergz059cF6n9pLYAxf6Gz8nDa3-Mbu1gBkEIV9m0AvBAolCjvGoj3lP1pPKO3Hl6YAzspml3NTssiQ5RoqOokAWx2ZXUfWN9NjZpA5EFWcU7vsRL39mX0-QRGRd0SZPXdXwpYCeuob9C2lAU" alt="Google" style="width: 20px; height: 20px;">
+                        Continue with Google
+                    </button>
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="flex-grow-1 bg-secondary opacity-10" style="height: 1px;"></div>
+                        <span class="text-secondary small fw-medium">or use email</span>
+                        <div class="flex-grow-1 bg-secondary opacity-10" style="height: 1px;"></div>
+                    </div>
+
+                    <form class="d-flex flex-column gap-3">
+                        <div>
+                            <label class="form-label fw-bold small text-body">Email Address</label>
+                            <input type="email" class="form-control form-control-lg bg-body-tertiary border-0 rounded-3" placeholder="example@trustwear.com">
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between">
+                                <label class="form-label fw-bold small text-body">Password</label>
+                                <a href="#" class="text-primary-trust small fw-medium text-decoration-none">Forgot?</a>
+                            </div>
+                            <div class="position-relative">
+                                <input type="password" class="form-control form-control-lg bg-body-tertiary border-0 rounded-3" placeholder="••••••••">
+                                <span class="material-symbols-outlined position-absolute end-0 top-50 translate-middle-y me-3 text-secondary" style="font-size: 20px; cursor: pointer;">visibility</span>
+                            </div>
+                        </div>
+                        <button class="btn w-100 py-3 fw-bold rounded-3 mt-2 text-white" style="background-color: var(--primary-trust); box-shadow: 0 10px 15px -3px rgba(17, 115, 212, 0.2);">Sign In</button>
+                    </form>
+                    <p class="text-center text-secondary small mt-4" style="font-size: 11px;">By signing in, you agree to our <a href="#" class="text-body text-decoration-underline">Terms of Service</a>.</p>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="col-lg-7">
+                <h2 class="display-4 fw-black mb-4 text-body">Seamless fashion trade <br><span class="text-primary-trust">between UK & Nigeria.</span></h2>
+                <p class="fs-5 text-secondary mb-5" style="max-width: 600px;">TrustWear eliminates the friction of cross-border shopping. We provide a secure bridge for quality clothing with verified payments and reliable logistics.</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="trust-feature-card">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; background: rgba(17, 115, 212, 0.1); color: var(--primary-trust);"><span class="material-symbols-outlined fs-3">security</span></div>
+                            <h3 class="fs-5 fw-bold text-body">Military-Grade Security</h3>
+                            <p class="text-secondary small m-0">All transactions are encrypted with 256-bit SSL technology. Your financial data is never stored.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="trust-feature-card">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; background: rgba(17, 115, 212, 0.1); color: var(--primary-trust);"><span class="material-symbols-outlined fs-3">public</span></div>
+                            <h3 class="fs-5 fw-bold text-body">Cross-Border Optimized</h3>
+                            <p class="text-secondary small m-0">Customized payment gateways for both GBP and NGN. Shop locally, receive globally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-fluid px-5 py-5 border-top border-secondary border-opacity-10 text-secondary small">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+            <p class="m-0">© 2024 TrustWear Ltd. All rights reserved.</p>
+            <div class="d-flex gap-4 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.1em;">
+                <a href="#" class="text-decoration-none text-reset hover-text-primary">Safety</a>
+                <a href="#" class="text-decoration-none text-reset hover-text-primary">Privacy</a>
+                <a href="#" class="text-decoration-none text-reset hover-text-primary">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor - Incoming Orders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --deep-charcoal: #0a0a0a;
+            --dark-surface: #121212;
+            --dark-border: #1f1f1f;
+        }
+        body {
+            background-color: var(--deep-charcoal);
+            color: #fff;
+        }
+        header {
+            background-color: var(--deep-charcoal);
+            border-bottom: 1px solid var(--dark-border);
+        }
+        .search-container {
+            background-color: var(--dark-surface);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+        }
+        .search-container input {
+            background: none;
+            border: none;
+            color: #fff;
+            padding: 8px;
+        }
+        .nav-link {
+            color: #8e8e8e;
+            font-weight: 500;
+        }
+        .nav-link.active {
+            color: var(--primary) !important;
+            text-decoration: underline;
+            text-underline-offset: 8px;
+            text-decoration-thickness: 2px;
+        }
+        .stat-card-alt {
+            background-color: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .order-table {
+            background-color: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .order-table th {
+            background-color: rgba(0,0,0,0.4);
+            color: #8e8e8e;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--dark-border);
+        }
+        .order-table td {
+            border-bottom: 1px solid var(--dark-border);
+            padding: 20px 24px;
+        }
+        .btn-primary-alt {
+            background-color: var(--primary);
+            color: #000;
+            font-weight: bold;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky-top p-3 px-lg-5 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-success rounded p-1 text-black">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                </div>
+                <h2 class="h5 fw-bold mb-0">Vendor Dashboard</h2>
+            </div>
+            <div class="search-container d-none d-md-flex">
+                <span class="material-symbols-outlined text-muted">search</span>
+                <input type="text" placeholder="Search orders...">
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-5">
+            <nav class="nav gap-4">
+                <a href="#" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Products</a>
+                <a href="#" class="nav-link active">Orders</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+            <div class="d-flex align-items-center gap-3">
+                <span class="material-symbols-outlined text-muted">notifications</span>
+                <div class="rounded-circle border border-success border-opacity-25" style="width: 40px; height: 40px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvb06RhfxA84e7EJ-yi5_lwO3Hi-L5BbX-DHh8zHPrIIIBnNc6I_ccNfOqbWksUPDbQVdypF0HCr-wPAsEVFX9yyWXW06SwezSe8IJnHxrF_mqhrsvAb1i9JCNfVaR9t2Xp7MChNPhfzc_llsiJoG1PFi5COxY9zQHlWo9DylVtou7rme9BlHqus9_Z0lpfRzQh7l8xSwNKnifTe_u9tcIgfN6vpHH6i2ohfJeK4ezR-eWnRJvqxAYBLN7JpkSrXl3M1O7aSeRb2c'); background-size: cover;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="d-flex flex-wrap gap-2 mb-4 align-items-center small">
+            <a href="#" class="text-muted text-decoration-none">Dashboard</a>
+            <span class="material-symbols-outlined fs-6 text-muted">chevron_right</span>
+            <span class="fw-bold">Order Management</span>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3">
+            <div>
+                <h1 class="fw-black h2 mb-1">Incoming Orders</h1>
+                <p class="text-muted">Manage your domestic and international sales with real-time conversion.</p>
+            </div>
+            <div class="d-flex gap-3">
+                <button class="btn btn-outline-secondary fw-bold d-flex align-items-center gap-2">
+                    <span class="material-symbols-outlined fs-5">download</span>
+                    Export CSV
+                </button>
+                <button class="btn btn-primary-alt d-flex align-items-center gap-2">
+                    <span class="material-symbols-outlined fs-5">print</span>
+                    Bulk Labels
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="stat-card-alt">
+                    <p class="text-muted small fw-bold text-uppercase mb-1">Pending Orders</p>
+                    <p class="h3 fw-black mb-0">12</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card-alt">
+                    <p class="text-muted small fw-bold text-uppercase mb-1">Today's Revenue</p>
+                    <p class="h3 fw-black text-success mb-0">₦842,500</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card-alt">
+                    <p class="text-muted small fw-bold text-uppercase mb-1">Live Rate (GBP/NGN)</p>
+                    <p class="h3 fw-black mb-0">1,908.40</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card-alt">
+                    <p class="text-muted small fw-bold text-uppercase mb-1">In Transit</p>
+                    <p class="h3 fw-black mb-0">48</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-table mb-5">
+            <div class="table-responsive">
+                <table class="table table-hover table-dark mb-0">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-3">Order ID</th>
+                            <th class="px-4 py-3">Product</th>
+                            <th class="px-4 py-3">Value (GBP/NGN)</th>
+                            <th class="px-4 py-3">Customer</th>
+                            <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3 text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="px-4">
+                                <span class="font-monospace fw-medium">#ORD-8821</span>
+                            </td>
+                            <td class="px-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded bg-black border border-secondary" style="width: 40px; height: 40px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5Y1fIH75EIkk4lwX2SC-TLUQFMuosWVRvFnkn3ocZfqg7TtXC5luK28VCD36qkqJwuS9fjMtWARa43WdV6V2BfSXlokSqfxJ56RES_oVSbP20jC4zF5R4NXJr1flZAIzdR18oKuSfW1NYglNhexkoCVifXwyCTVUraOSVh8eOmbfilPVHHXFjv0Zk8IsJm4T4k4WTPaOsYsKPl5u4NAg6SU76SDz0ZNGX9HCsTjBkMyvruD7VwAjfYUS_iqSMvKemaH1HRD7T9_4'); background-size: cover;"></div>
+                                    <div>
+                                        <p class="small fw-bold mb-0">Vintage Denim Jacket</p>
+                                        <p class="extra-small text-muted text-uppercase mb-0">Size: M • Blue</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-4">
+                                <p class="small fw-bold mb-0">£125.00</p>
+                                <p class="extra-small text-success fw-medium font-italic mb-0">₦238,500.00</p>
+                            </td>
+                            <td class="px-4">
+                                <p class="small mb-0">Adewale Johnson</p>
+                                <p class="extra-small text-muted mb-0">Lagos, Nigeria</p>
+                            </td>
+                            <td class="px-4">
+                                <span class="badge bg-warning bg-opacity-10 text-warning text-uppercase small">Pending</span>
+                            </td>
+                            <td class="px-4 text-end">
+                                <button class="btn btn-primary-alt btn-sm px-3">Generate Label</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-4 d-flex justify-content-between align-items-center border-top border-secondary border-opacity-25">
+                <p class="small text-muted mb-0">Showing 1-10 of 156 orders</p>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm"><span class="material-symbols-outlined fs-6">chevron_left</span></button>
+                    <button class="btn btn-outline-secondary btn-sm"><span class="material-symbols-outlined fs-6">chevron_right</span></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-5 border-top border-secondary border-opacity-25 bg-black mt-5">
+        <div class="container d-flex flex-wrap justify-content-between gap-5">
+            <div style="max-width: 300px;">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="bg-success rounded p-1 text-black"><span class="material-symbols-outlined fs-6">storefront</span></div>
+                    <p class="fw-bold mb-0">Vendor Portal</p>
+                </div>
+                <p class="small text-muted">Empowering international vendors with automated logistics and unified currency conversion.</p>
+            </div>
+            <div class="d-flex gap-5">
+                <div>
+                    <p class="extra-small fw-bold text-uppercase mb-3">Resources</p>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li>Shipping Guide</li>
+                        <li>Tax & Duties</li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="extra-small fw-bold text-uppercase mb-3">Support</p>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li>Help Center</li>
+                        <li>Contact Us</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

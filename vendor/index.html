@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - Overview</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        .dark-mode {
+            background-color: var(--background-dark);
+            color: #fff;
+        }
+        .dark-mode .sidebar {
+            background-color: var(--surface-dark);
+            border-right: 1px solid var(--border-dark);
+        }
+        .dark-mode header {
+            background-color: var(--surface-dark) !important;
+            border-bottom: 1px solid var(--border-dark) !important;
+        }
+        .dark-mode .stat-card, .dark-mode .card {
+            background-color: var(--surface-dark);
+            border-color: var(--border-dark);
+            color: #fff;
+        }
+        .dark-mode .table {
+            color: #fff;
+        }
+        .dark-mode .table thead th {
+            background-color: rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            border-bottom-color: var(--border-dark);
+        }
+        .dark-mode .table td {
+            border-bottom-color: var(--border-dark);
+        }
+        .dark-mode .search-input {
+            background-color: var(--border-dark);
+            border: none;
+            color: #fff;
+        }
+        .dark-mode .search-input::placeholder {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="sidebar d-flex flex-column p-4">
+        <div class="d-flex align-items-center gap-3 mb-5">
+            <div class="bg-primary p-2 rounded-lg text-white d-flex align-items-center justify-center">
+                <span class="material-symbols-outlined">storefront</span>
+            </div>
+            <div>
+                <h1 class="h6 fw-bold mb-0 text-white">Vendor Portal</h1>
+                <p class="text-muted small mb-0">Owner Account</p>
+            </div>
+        </div>
+        <nav class="nav flex-column gap-2">
+            <a href="index.html" class="nav-link-custom active">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link-custom">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span>Inventory</span>
+            </a>
+            <a href="orders.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span>Orders</span>
+            </a>
+            <a href="#" class="nav-link-custom">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span>Shipping</span>
+            </a>
+            <a href="finance.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span>Payouts</span>
+            </a>
+            <a href="team.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">group</span>
+                <span>Team Management</span>
+            </a>
+        </nav>
+        <div class="mt-auto pt-4 border-top border-dark">
+            <button class="btn btn-primary w-100 fw-bold d-flex align-items-center justify-content-center gap-2">
+                <span class="material-symbols-outlined">add_circle</span>
+                <span>Add New Product</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header class="h-16 border-bottom bg-white d-flex align-items-center justify-content-between px-4 sticky-top z-10" style="height: 64px;">
+            <div class="d-flex align-items-center gap-4 flex-grow-1" style="max-width: 500px;">
+                <div class="position-relative w-100">
+                    <span class="material-symbols-outlined position-absolute top-50 translate-middle-y ms-3 text-muted">search</span>
+                    <input type="text" class="form-control ps-5 rounded-lg border-0 bg-light search-input" placeholder="Search orders, products, or customers...">
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <button class="btn btn-link p-0 position-relative text-muted">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-2 border-dark rounded-circle"></span>
+                </button>
+                <button class="btn btn-link p-0 text-muted">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+                <div class="d-flex align-items-center gap-3 ps-4 border-start border-secondary">
+                    <div class="text-end d-none d-sm-block">
+                        <p class="small fw-bold mb-0">Alex Johnson</p>
+                        <p class="text-muted small mb-0">Store Admin</p>
+                    </div>
+                    <div class="bg-secondary rounded-circle" style="width: 40px; height: 40px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBN8OB_569MJqwhdSGB00p2CPWG4fq9TZ8ZEpeSUZJ-HlF4p7igb2DicEkxzKaCiUxavhx271uZ2XPtNjF4QfYCCawV6kbvsAGI8N5uAUQI4xv1mh62ZgXHtaqgY7ZhjGpg9TGLDsziJB_S9g4bvuUZL1g5J3nUzhNVEu6jWO2l3OW2vdUX-INvwHOMMCc37aT_FqsK73rcpFcGJP3XnjnBiG41nBqQ7hnP0dRmRs-qRqMrnWG-55sTVz_Uw0wXdf8HQwpb0hwaGDw'); background-size: cover;"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-4 p-lg-5">
+            <div class="card mb-4 p-3 d-flex flex-row align-items-center justify-content-between gap-4">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="bg-success bg-opacity-10 rounded-circle p-3 text-success">
+                        <span class="material-symbols-outlined">currency_exchange</span>
+                    </div>
+                    <div>
+                        <p class="fw-bold fs-5 mb-0">Live Exchange Rate: 1 GBP = 1,950 NGN</p>
+                        <p class="text-muted small mb-0">Real-time conversion rate applied to all international transactions.</p>
+                    </div>
+                </div>
+                <a href="#" class="text-primary fw-bold text-decoration-none d-flex align-items-center gap-1">
+                    View History
+                    <span class="material-symbols-outlined small">arrow_forward</span>
+                </a>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card position-relative overflow-hidden">
+                        <div class="d-flex justify-content-between mb-4">
+                            <p class="text-muted fw-medium mb-0">Total Sales</p>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary active">GBP</button>
+                                <button class="btn btn-outline-primary">NGN</button>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h3 class="fw-bold mb-0">£14,250.00</h3>
+                            <span class="text-success small fw-bold d-flex align-items-center">
+                                <span class="material-symbols-outlined fs-6">trending_up</span>
+                                +12.5%
+                            </span>
+                        </div>
+                        <p class="text-muted small mt-2">vs. last 30 days (£12,660)</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between mb-4">
+                            <p class="text-muted fw-medium mb-0">Active Orders</p>
+                            <span class="material-symbols-outlined text-muted">shopping_bag</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h3 class="fw-bold mb-0">24</h3>
+                            <span class="text-danger small fw-bold d-flex align-items-center">
+                                <span class="material-symbols-outlined fs-6">trending_down</span>
+                                -2.1%
+                            </span>
+                        </div>
+                        <p class="text-muted small mt-2">6 orders pending shipment</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between mb-4">
+                            <p class="text-muted fw-medium mb-0">Store Visits</p>
+                            <span class="material-symbols-outlined text-muted">visibility</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h3 class="fw-bold mb-0">1,840</h3>
+                            <span class="text-success small fw-bold d-flex align-items-center">
+                                <span class="material-symbols-outlined fs-6">trending_up</span>
+                                +5.4%
+                            </span>
+                        </div>
+                        <p class="text-muted small mt-2">42 visitors live now</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="card overflow-hidden">
+                        <div class="card-header bg-transparent d-flex justify-content-between align-items-center p-4">
+                            <h2 class="h5 fw-bold mb-0">Recent Orders</h2>
+                            <a href="#" class="text-primary text-decoration-none fw-bold small">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="px-4 py-3 small text-uppercase">Order ID</th>
+                                        <th class="px-4 py-3 small text-uppercase">Customer</th>
+                                        <th class="px-4 py-3 small text-uppercase">Amount</th>
+                                        <th class="px-4 py-3 small text-uppercase">Status</th>
+                                        <th class="px-4 py-3 small text-uppercase">Shipping</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="px-4 py-3 fw-medium">#ORD-2841</td>
+                                        <td class="px-4 py-3">Chidi Okafor</td>
+                                        <td class="px-4 py-3">₦156,000 <span class="text-muted small ms-1">(£80)</span></td>
+                                        <td class="px-4 py-3">
+                                            <span class="badge bg-success bg-opacity-10 text-success text-uppercase py-1 px-2">Paid</span>
+                                        </td>
+                                        <td class="px-4 py-3 small text-muted">DHL Express</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 fw-medium">#ORD-2840</td>
+                                        <td class="px-4 py-3">Sarah Jenkins</td>
+                                        <td class="px-4 py-3">£145.00</td>
+                                        <td class="px-4 py-3">
+                                            <span class="badge bg-primary bg-opacity-10 text-primary text-uppercase py-1 px-2">Processing</span>
+                                        </td>
+                                        <td class="px-4 py-3 small text-muted">Royal Mail</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 fw-medium">#ORD-2839</td>
+                                        <td class="px-4 py-3">Yemi Adeyemi</td>
+                                        <td class="px-4 py-3">₦97,500 <span class="text-muted small ms-1">(£50)</span></td>
+                                        <td class="px-4 py-3">
+                                            <span class="badge bg-secondary bg-opacity-10 text-secondary text-uppercase py-1 px-2">Shipped</span>
+                                        </td>
+                                        <td class="px-4 py-3 small text-muted">GIG Logistics</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 fw-medium">#ORD-2838</td>
+                                        <td class="px-4 py-3">David Miller</td>
+                                        <td class="px-4 py-3">£210.00</td>
+                                        <td class="px-4 py-3">
+                                            <span class="badge bg-success bg-opacity-10 text-success text-uppercase py-1 px-2">Paid</span>
+                                        </td>
+                                        <td class="px-4 py-3 small text-muted">FedEx</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 fw-medium">#ORD-2837</td>
+                                        <td class="px-4 py-3">Amara Uzor</td>
+                                        <td class="px-4 py-3">₦42,900 <span class="text-muted small ms-1">(£22)</span></td>
+                                        <td class="px-4 py-3">
+                                            <span class="badge bg-warning bg-opacity-10 text-warning text-uppercase py-1 px-2">Pending</span>
+                                        </td>
+                                        <td class="px-4 py-3 small text-muted">Unified Shipping</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="h5 fw-bold mb-0">Top Products</h2>
+                            <button class="btn btn-link p-0 text-muted">
+                                <span class="material-symbols-outlined">more_vert</span>
+                            </button>
+                        </div>
+                        <div class="d-flex flex-column gap-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-light rounded" style="width: 56px; height: 56px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDsBMGg0N2pyKSyO1yWLjc626XBJeEFETSSqI9bWaejahdQwSHMW-FKFRa4MwYBRcykQH6uEcIeigqkVP8IcA4i32g8v1jbQycQ36m7iDXAdBF0HqBJLrdpd2HtYqhk0tdyIztwXB7dIdYkjKQsBcWeptE4oN0XcymrcYI_OqJHA55vItCrSlktLm2aZqj2tG6YH5fSINh4-9LNH2Z0IIQfxM4ymtJEyaW0RtUUCTt0TiJtzLepou-1IryN1SbR1114xl1eNyju5s8'); background-size: cover;"></div>
+                                <div class="flex-grow-1 overflow-hidden">
+                                    <p class="small fw-bold mb-0 text-truncate">Wireless Headphones</p>
+                                    <p class="text-muted extra-small mb-0">142 units sold</p>
+                                </div>
+                                <div class="text-end">
+                                    <p class="small fw-bold mb-0">£18,460</p>
+                                    <p class="text-success small mb-0">+8%</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-light rounded" style="width: 56px; height: 56px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsWnoPtlSpnBQkc0bD_bWwsFWonq7MTKSWykbukQafs1JQtqiHDORf24t_dVcX-ykw_-GCe13vpnU5EZOApeSVRlf_ADZlAToUCu8cdKK7gJCTnv0qgvmANK-6sCi7-iLVai112eNJQ_43cdHkqKgl55_1UL5XTBV8bW0xvaELME4vSqVhD305mL_4i8TWtLTBwhb57Ir7kOOlBcH3XYadMhPJ8wL3Rxsd0iCalTK-yfpSbBiN8wjbDUMR6h3jF2u2RVXdoKcgD9s'); background-size: cover;"></div>
+                                <div class="flex-grow-1 overflow-hidden">
+                                    <p class="small fw-bold mb-0 text-truncate">Smart Series 7 Watch</p>
+                                    <p class="text-muted extra-small mb-0">98 units sold</p>
+                                </div>
+                                <div class="text-end">
+                                    <p class="small fw-bold mb-0">£24,500</p>
+                                    <p class="text-success small mb-0">+12%</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-light rounded" style="width: 56px; height: 56px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_CrWqvNEaKQVg4NqowXGXZMNW2XFxvmeWG4lLXE1DTXIyWo0wjXqZJE2EWBl1nt-c0WldyEt1E23RG7gzqajg5NCAbbch2bGig5OJNhKteGijT1QqJNhCuaFZjUEsk3VE3BQc7HA0-b-dJos1TCljX2LBCVbqSfurHgRpWvpYURi7-B0uW-GM-DLAcPjcvRZSg9P_1ID_OIgx16-SKkRpB7_07RZMMNAal6erChyKD6WVKeOORjD_xAvU75qYQn2S8CawIIjEozE'); background-size: cover;"></div>
+                                <div class="flex-grow-1 overflow-hidden">
+                                    <p class="small fw-bold mb-0 text-truncate">Minimalist Daily Backpack</p>
+                                    <p class="text-muted extra-small mb-0">76 units sold</p>
+                                </div>
+                                <div class="text-end">
+                                    <p class="small fw-bold mb-0">£6,840</p>
+                                    <p class="text-danger small mb-0">-2%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-secondary w-100 fw-bold small mt-4">Inventory Analysis</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

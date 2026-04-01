@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor - Payouts & Finance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        .dark-mode {
+            background-color: var(--background-dark);
+            color: #fff;
+        }
+        .balance-card {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+        }
+        .dark-mode .card {
+            background: var(--surface-dark);
+            border-color: var(--border-dark);
+            color: #fff;
+        }
+        .table thead th {
+            background-color: rgba(0,0,0,0.05);
+            color: var(--text-muted);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .dark-mode .table thead th {
+            background-color: rgba(255,255,255,0.05);
+        }
+        .dark-mode .table td {
+            color: #fff;
+            border-bottom-color: var(--border-dark);
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="sidebar d-flex flex-column p-4">
+        <h1 class="h6 fw-bold px-3 mb-1 text-white">Finance Center</h1>
+        <p class="text-muted small px-3 mb-4">Manage global settlements</p>
+        <nav class="nav flex-column gap-1">
+            <a href="index.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">grid_view</span>
+                <span>Overview</span>
+            </a>
+            <a href="#" class="nav-link-custom">
+                <span class="material-symbols-outlined">payments</span>
+                <span>Earnings</span>
+            </a>
+            <a href="finance.html" class="nav-link-custom active">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span>Payouts</span>
+            </a>
+            <a href="#" class="nav-link-custom">
+                <span class="material-symbols-outlined">account_balance</span>
+                <span>Bank Accounts</span>
+            </a>
+        </nav>
+        <div class="mt-auto p-3 rounded-xl bg-primary bg-opacity-10 border border-primary border-opacity-25">
+            <p class="extra-small text-primary fw-bold text-uppercase mb-2">Exchange Rate</p>
+            <div class="d-flex align-items-center justify-content-between small fw-bold">
+                <span>1 GBP</span>
+                <span class="material-symbols-outlined text-primary fs-6">sync_alt</span>
+                <span>950.00 NGN</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header class="h-16 border-bottom bg-white d-flex align-items-center justify-content-between px-4 sticky-top z-10" style="height: 64px;">
+            <div class="d-flex align-items-center gap-4 flex-grow-1" style="max-width: 500px;">
+                <div class="position-relative w-100">
+                    <span class="material-symbols-outlined position-absolute top-50 translate-middle-y ms-3 text-muted">search</span>
+                    <input type="text" class="form-control ps-5 rounded-lg border-0 bg-light search-input" placeholder="Search orders...">
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-6 ms-auto">
+                <nav class="nav gap-4 d-none d-lg-flex">
+                    <a href="index.html" class="nav-link text-muted p-0">Dashboard</a>
+                    <a href="orders.html" class="nav-link text-muted p-0">Orders</a>
+                    <a href="finance.html" class="nav-link text-primary fw-bold p-0 border-bottom border-primary border-2 pb-4 mt-4">Finance</a>
+                </nav>
+                <div class="rounded-circle border" style="width: 40px; height: 40px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGYODq7IftbdqbywZo-8DhjsBc48ZSqv27rh61tsi9E1gfUrMuXePf58NR9fDTjuHrnBAszC7b45eIoCA-1lFu-ReVkAHt3y237XXnwts7O7oqqhPrjXciyMaKD_ooJTJo8ez3VLvMP4Ebvc6AQGEjK_DTtUsMFfFXedkKPz40mIvhnorPlo4j2wIvZjRU2VVjRRytN0jykSq5gBV2YO1mgU5uHI3un2uBlfseV_OIbjICcTafQ1nQd61-JkZz7h5jxPruWH70zqY'); background-size: cover;"></div>
+            </div>
+        </header>
+
+        <div class="p-4 p-lg-5 d-flex flex-column gap-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <h2 class="h2 fw-black mb-1">Payouts & Finance</h2>
+                    <p class="text-muted">Manage automated GBP to NGN conversions and settlements.</p>
+                </div>
+                <div class="btn btn-success btn-sm bg-opacity-10 text-success border-success border-opacity-25 fw-bold d-flex align-items-center gap-2 px-3 py-2 cursor-default">
+                    <span class="material-symbols-outlined fs-6">verified</span>
+                    Security Verified
+                </div>
+            </div>
+
+            <div class="card overflow-hidden shadow-sm">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-primary p-5 text-white position-relative">
+                        <span class="material-symbols-outlined position-absolute bottom-0 end-0 fs-1 opacity-25" style="font-size: 160px !important; margin-bottom: -40px; margin-right: -40px;">account_balance_wallet</span>
+                        <div class="position-relative z-10">
+                            <p class="small fw-medium opacity-75 mb-1">Total Available Balance</p>
+                            <h3 class="h1 fw-black mb-1">£1,240.50</h3>
+                            <p class="opacity-75">≈ ₦1,178,475.00</p>
+                            <button class="btn btn-white w-100 fw-bold mt-5 py-3 shadow-lg text-primary bg-white">Request Payout</button>
+                        </div>
+                    </div>
+                    <div class="col-md-8 p-5">
+                        <div class="row g-5">
+                            <div class="col-6">
+                                <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-2">Pending Clearance</p>
+                                <p class="h3 fw-bold mb-1">£150.00</p>
+                                <p class="text-muted extra-small mb-0">Arriving in approx. 3 days</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="text-muted extra-small fw-bold text-uppercase tracking-wider mb-2">Settlement Mode</p>
+                                <div class="d-flex align-items-center gap-2 mb-1 text-primary">
+                                    <span class="material-symbols-outlined fs-5">auto_mode</span>
+                                    <p class="fw-bold mb-0">Auto-Settlement</p>
+                                </div>
+                                <p class="text-muted extra-small mb-0">Daily to First Bank (****4521)</p>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-5 border-top border-secondary border-opacity-10 d-flex align-items-center gap-2 text-muted">
+                            <span class="material-symbols-outlined fs-6">info</span>
+                            <p class="extra-small mb-0">Funds are held for 7 days after delivery before clearance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card overflow-hidden">
+                <div class="card-header bg-transparent border-bottom p-4 d-flex justify-content-between align-items-center">
+                    <h3 class="h6 fw-bold mb-0">Payout History</h3>
+                    <button class="btn btn-link btn-sm text-muted text-decoration-none d-flex align-items-center gap-2 fw-bold">
+                        <span class="material-symbols-outlined fs-6">download</span>
+                        Download CSV
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="px-4 py-3">Date</th>
+                                <th class="px-4 py-3">Amount (GBP/NGN)</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Account</th>
+                                <th class="px-4 py-3 text-end">Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-4 py-4 small fw-medium">Oct 28, 2023</td>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold">£450.00</span>
+                                        <span class="text-muted extra-small">₦427,500.00</span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="badge bg-success bg-opacity-10 text-success px-2 py-1 small d-flex align-items-center gap-2 w-fit">
+                                        <span class="bg-success rounded-circle" style="width: 6px; height: 6px;"></span>
+                                        Success
+                                    </span>
+                                </td>
+                                <td class="px-4 py-4 small">First Bank (****4521)</td>
+                                <td class="px-4 py-4 small text-muted text-end font-monospace">PAY-82931-NG</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-light p-3 text-center">
+                    <button class="btn btn-link btn-sm fw-bold text-primary text-decoration-none">View All Transactions <span class="material-symbols-outlined fs-6 align-middle ms-1">arrow_forward</span></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="p-5 mt-5 border-top border-secondary border-opacity-10 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+        <div class="d-flex align-items-center gap-4 text-muted extra-small">
+            <span class="d-flex align-items-center gap-1"><span class="material-symbols-outlined fs-6">lock</span> SSL Encrypted</span>
+            <span class="d-flex align-items-center gap-1"><span class="material-symbols-outlined fs-6">shield</span> Biometric Auth</span>
+        </div>
+        <p class="extra-small text-muted mb-0">© 2023 Vendor Commerce Platform. Global Financial Services.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

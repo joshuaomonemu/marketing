@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor - Add Product (Dark Edition)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        :root {
+            --primary: #2bee6c;
+            --charcoal: #121212;
+            --card-grey: #1e1e1e;
+            --input-dark: #252525;
+            --border-dark: #333333;
+        }
+        body {
+            background-color: var(--charcoal);
+            color: #fff;
+        }
+        header {
+            background-color: var(--charcoal);
+            border-bottom: 1px solid var(--border-dark);
+        }
+        .card {
+            background-color: var(--card-grey);
+            border: 1px solid var(--border-dark);
+            color: #fff;
+        }
+        .form-control, .form-select {
+            background-color: var(--input-dark);
+            border: 1px solid var(--border-dark);
+            color: #fff;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: var(--input-dark);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Similar structure as add-product.html but with minor style variations from Screen 2 -->
+    <header class="p-3 px-lg-5 d-flex align-items-center justify-content-between sticky-top">
+        <div class="d-flex align-items-center gap-4">
+            <div class="bg-primary p-2 rounded text-dark"><span class="material-symbols-outlined">storefront</span></div>
+            <h2 class="h5 fw-bold mb-0">Vendor Dashboard</h2>
+        </div>
+        <nav class="nav gap-4 d-none d-md-flex">
+            <a href="#" class="nav-link text-muted">Dashboard</a>
+            <a href="#" class="nav-link text-primary fw-bold active">Products</a>
+            <a href="#" class="nav-link text-muted">Orders</a>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <h1 class="h2 fw-black mb-4">Create New Listing</h1>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card p-4">
+                    <h3 class="h6 fw-bold mb-4">Product Information</h3>
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Name</label>
+                        <input type="text" class="form-control" placeholder="Vintage Jacket">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Description</label>
+                        <textarea class="form-control" rows="5"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card p-4 mb-4 text-center">
+                    <h3 class="h6 fw-bold mb-3">Pricing</h3>
+                    <p class="h2 fw-black text-primary mb-1">₦238,500.00</p>
+                    <p class="small text-muted">GBP/NGN Conversion</p>
+                    <button class="btn btn-primary w-100 fw-bold mt-3">Publish Product</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

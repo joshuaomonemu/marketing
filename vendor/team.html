@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor - Team Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        .dark-mode {
+            background-color: var(--background-dark);
+            color: #fff;
+        }
+        .card {
+            background-color: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+        }
+        .dark-mode .card {
+            background-color: var(--surface-dark);
+            border-color: var(--border-dark);
+            color: #fff;
+        }
+        .table thead th {
+            background-color: rgba(0,0,0,0.05);
+            color: var(--text-muted);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .dark-mode .table thead th {
+            background-color: rgba(255,255,255,0.05);
+        }
+        .dark-mode .table {
+            color: #fff;
+        }
+        .dark-mode .table td {
+            border-bottom-color: var(--border-dark);
+        }
+        .user-initials {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(19, 127, 236, 0.2);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="sidebar d-flex flex-column p-4">
+        <div class="d-flex align-items-center gap-3 p-2 bg-primary bg-opacity-10 rounded mb-4">
+            <div class="bg-secondary rounded p-1" style="width: 40px; height: 40px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdNZ7YwSbezwtSLJ2RbFKhIQrhn_IYeLJnncMsDa7-23-wE9a0AP6udKE0Ixhr3GLdSgwHEI3KquK7OETF1Qqzn0zYnmmaUmz-K2oOCytJoet6ZkGROmceWyTcNc1-lXxfyjuSMc_95lE-9MMrkd1_FIYvJSHMGtxeigKzqIBioxPjeGqpQQtZG9k4ZUC_BzwrSYZaknahq6TyMdog-jQYPOwIu8aVYWbjfs9DqLbyezS_VVMv_0AWAFmiEZRYje7zsdXv3gAT_i0'); background-size: cover;"></div>
+            <div>
+                <h1 class="h6 fw-bold mb-0 text-white">Store Admin</h1>
+                <p class="text-primary extra-small fw-semibold mb-0">1 GBP = 1,850 NGN</p>
+            </div>
+        </div>
+        <nav class="nav flex-column gap-1">
+            <a href="index.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link-custom">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span>Product Mgmt</span>
+            </a>
+            <a href="orders.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span>Orders & Shipping</span>
+            </a>
+            <a href="team.html" class="nav-link-custom active">
+                <span class="material-symbols-outlined">group</span>
+                <span>Team Management</span>
+            </a>
+            <a href="finance.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span>Financials</span>
+            </a>
+        </nav>
+        <div class="mt-auto pt-4 border-top border-dark">
+            <div class="nav-link-custom text-danger cursor-pointer">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Log out</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header class="h-16 border-bottom bg-white d-flex align-items-center justify-content-between px-4 sticky-top z-10" style="height: 64px;">
+            <div class="d-flex align-items-center gap-4 flex-grow-1" style="max-width: 500px;">
+                <div class="position-relative w-100">
+                    <span class="material-symbols-outlined position-absolute top-50 translate-middle-y ms-3 text-muted">search</span>
+                    <input type="text" class="form-control ps-5 rounded-lg border-0 bg-light search-input" placeholder="Search orders, team...">
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 ms-auto">
+                <button class="btn btn-outline-secondary btn-sm p-2"><span class="material-symbols-outlined fs-6">notifications</span></button>
+                <button class="btn btn-outline-secondary btn-sm p-2"><span class="material-symbols-outlined fs-6">settings</span></button>
+                <div class="rounded-circle border border-primary" style="width: 40px; height: 40px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDnEb8Pyc-KbkGyUcOT4cWWb1UMjdLurkNKyyl_exBeSZiCg4dEcJi5yV4G2tiwv1Ss3VuHw9b9IU2my-7QUTUUfIcCMi9feMRATm3fvinVwb_Q4Dy3aLl-jgGmGSrsfelIfoj-ZEwRFAxmKWa_ydUDoHSmJilznJN8cyCb1icRt1VRV5jjTc8WAHTAR_uZZLsYqi5mx_Jimjk8GrbjjtPu3Xguo5IPZtKyiMMG_cqkkCs1sv3CTrdNIIp-1OT42e4e96BWVrs3dnA'); background-size: cover;"></div>
+            </div>
+        </header>
+
+        <div class="p-4 p-lg-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3">
+                <div style="max-width: 600px;">
+                    <h2 class="h2 fw-black mb-2">Team Management</h2>
+                    <p class="text-muted">Add or remove staff access to your store. Automated currency conversion is applied to all vendor payouts.</p>
+                </div>
+                <button class="btn btn-primary fw-bold px-4 py-2 d-flex align-items-center gap-2 shadow-lg">
+                    <span class="material-symbols-outlined fs-5">person_add</span>
+                    Invite New Member
+                </button>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <p class="text-muted small fw-medium mb-1">Total Members</p>
+                        <p class="h3 fw-bold mb-0">8</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <p class="text-muted small fw-medium mb-1">Active Owners</p>
+                        <p class="h3 fw-bold text-primary mb-0">1</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <p class="text-muted small fw-medium mb-1">Total Vendors</p>
+                        <p class="h3 fw-bold mb-0">7</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card overflow-hidden">
+                <div class="card-header bg-transparent border-bottom p-4 d-flex justify-content-between align-items-center">
+                    <h3 class="h6 fw-bold mb-0">Store Members</h3>
+                    <div class="d-flex align-items-center gap-2 small text-muted fw-bold text-uppercase tracking-wider">
+                        <span class="material-symbols-outlined fs-6">filter_list</span>
+                        Filter List
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-3">Member</th>
+                                <th class="px-4 py-3">Role</th>
+                                <th class="px-4 py-3">Email</th>
+                                <th class="px-4 py-3 text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="user-initials">AT</div>
+                                        <div>
+                                            <p class="fw-bold mb-0">Alex Thompson</p>
+                                            <p class="text-muted extra-small italic mb-0">Joined Jan 2024</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="badge bg-primary text-white text-uppercase px-2 py-1">Owner</span>
+                                </td>
+                                <td class="px-4 py-4 text-muted small">alex@store.com</td>
+                                <td class="px-4 py-4 text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <button class="btn btn-link p-2 text-muted"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                        <button class="btn btn-link p-2 text-danger"><span class="material-symbols-outlined fs-5">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="user-initials bg-success bg-opacity-10 text-success">SJ</div>
+                                        <div>
+                                            <p class="fw-bold mb-0">Sarah Jenkins</p>
+                                            <p class="text-muted extra-small italic mb-0">Joined Mar 2024</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="badge bg-secondary text-white text-uppercase px-2 py-1">Vendor</span>
+                                </td>
+                                <td class="px-4 py-4 text-muted small">sarah@store.com</td>
+                                <td class="px-4 py-4 text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <button class="btn btn-link p-2 text-muted"><span class="material-symbols-outlined fs-5">edit</span></button>
+                                        <button class="btn btn-link p-2 text-danger"><span class="material-symbols-outlined fs-5">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-transparent p-4 d-flex justify-content-between align-items-center border-top border-secondary border-opacity-25">
+                    <p class="text-muted extra-small fw-bold mb-0">Showing 2 of 8 members</p>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-secondary btn-sm px-3" disabled>Previous</button>
+                        <button class="btn btn-outline-secondary btn-sm px-3">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-xl p-4 mt-5 d-flex gap-3">
+                <span class="material-symbols-outlined text-primary fs-3">security</span>
+                <div>
+                    <h4 class="h6 fw-bold text-primary mb-1">Security Recommendation</h4>
+                    <p class="text-primary extra-small opacity-75 mb-0 leading-relaxed">
+                        Team members with the "Vendor" role cannot access Financials or critical store settings. We recommend reviewing permissions monthly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

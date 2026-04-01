@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - Order Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        .dark-mode {
+            background-color: var(--background-dark);
+            color: #fff;
+        }
+        .dark-mode .sidebar {
+            background-color: var(--surface-dark);
+            border-right: 1px solid var(--border-dark);
+        }
+        .dark-mode header {
+            background-color: var(--surface-dark) !important;
+            border-bottom: 1px solid var(--border-dark) !important;
+        }
+        .dark-mode .card {
+            background-color: var(--surface-dark);
+            border-color: var(--border-dark);
+            color: #fff;
+        }
+        .dark-mode .table {
+            color: #fff;
+        }
+        .dark-mode .table thead th {
+            background-color: rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            border-bottom-color: var(--border-dark);
+        }
+        .dark-mode .table td {
+            border-bottom-color: var(--border-dark);
+        }
+        .dark-mode .search-input {
+            background-color: var(--border-dark);
+            border: none;
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="sidebar d-flex flex-column p-4">
+        <div class="d-flex align-items-center gap-3 mb-5">
+            <div class="bg-primary p-2 rounded-lg text-white d-flex align-items-center justify-center">
+                <span class="material-symbols-outlined">local_shipping</span>
+            </div>
+            <div>
+                <h1 class="h6 fw-bold mb-0 text-white">Vendor Portal</h1>
+                <p class="text-muted small mb-0">Global Logistics Hub</p>
+            </div>
+        </div>
+        <nav class="nav flex-column gap-2">
+            <a href="index.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="orders.html" class="nav-link-custom active">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span>Orders</span>
+            </a>
+            <a href="#" class="nav-link-custom">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span>Inventory</span>
+            </a>
+            <a href="finance.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">payments</span>
+                <span>Settlements</span>
+            </a>
+            <a href="team.html" class="nav-link-custom">
+                <span class="material-symbols-outlined">group</span>
+                <span>Team Management</span>
+            </a>
+            <a href="#" class="nav-link-custom">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="mt-auto pt-4 border-top border-dark d-flex align-items-center gap-3">
+            <div class="bg-secondary rounded-circle" style="width: 32px; height: 32px; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjTDdYP3VyL-Mmo44vmOF1HnzZMGmOdWMRdD1BOj4RY4Jh8Gfj97RnZsHQR19zkqFF24PTEDw9UVjqDYBdM5S_7NTSOdcPQKZym1mCihEhKtfPXRNhwSTHbxcu67vZojmikcyT-ejWRDxe-Q_59IRENoDDHZlgLzOIv4OQlCUeCbiacDLgczhZiK6aotBT2vvZvfaqng9X8_2Pi9TZOE4INCxcdl1lAiRxsjuk72vy69OBcd8w2YYHRahgYO8BAgW7LIbdUdHdI_E'); background-size: cover;"></div>
+            <div>
+                <p class="small fw-bold mb-0">Alex Johnson</p>
+                <p class="text-muted extra-small mb-0">Prime Vendor</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header class="h-16 border-bottom bg-white d-flex align-items-center justify-content-between px-4 sticky-top z-10" style="height: 64px;">
+            <div class="d-flex align-items-center gap-4 flex-grow-1" style="max-width: 500px;">
+                <div class="position-relative w-100">
+                    <span class="material-symbols-outlined position-absolute top-50 translate-middle-y ms-3 text-muted">search</span>
+                    <input type="text" class="form-control ps-5 rounded-lg border-0 bg-light search-input" placeholder="Search orders, customers or tracking...">
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <div class="bg-success bg-opacity-10 text-success border border-success border-opacity-20 rounded px-3 py-1 small fw-bold">
+                    1 GBP = 2,000 NGN
+                </div>
+                <button class="btn btn-link p-0 position-relative text-muted">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-2 border-dark rounded-circle"></span>
+                </button>
+                <button class="btn btn-link p-0 text-muted">
+                    <span class="material-symbols-outlined">chat_bubble</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="p-4 p-lg-5">
+            <div class="mb-5">
+                <h2 class="h3 fw-black mb-1">Order Management</h2>
+                <p class="text-muted">Handle cross-border shipments with automated GBP/NGN pricing.</p>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <p class="text-muted small fw-medium mb-1">Pending Orders</p>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h3 class="fw-bold mb-0">14</h3>
+                            <span class="badge bg-warning bg-opacity-10 text-warning rounded-pill small">Requires Label</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <p class="text-muted small fw-medium mb-1">Transit Value (GBP)</p>
+                        <h3 class="fw-bold mb-0">£2,450.00</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <p class="text-muted small fw-medium mb-1">Transit Value (NGN)</p>
+                        <h3 class="fw-bold mb-0">₦4,900,000.00</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body p-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex gap-2">
+                        <div class="btn btn-primary btn-sm bg-opacity-10 text-primary border-primary d-flex align-items-center gap-2 fw-bold">
+                            <span class="material-symbols-outlined fs-6">public</span>
+                            All Regions
+                        </div>
+                        <div class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-6">flag</span>
+                            UK Orders
+                        </div>
+                        <div class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-6">flag_circle</span>
+                            Nigeria Orders
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-6">calendar_today</span>
+                            Last 30 Days
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-6">filter_list</span>
+                            More Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="px-4 py-3 small text-uppercase fw-bold text-muted">Order ID & Date</th>
+                                <th class="px-4 py-3 small text-uppercase fw-bold text-muted">Customer</th>
+                                <th class="px-4 py-3 small text-uppercase fw-bold text-muted">Destination</th>
+                                <th class="px-4 py-3 small text-uppercase fw-bold text-muted">Total Amount</th>
+                                <th class="px-4 py-3 small text-uppercase fw-bold text-muted">Status</th>
+                                <th class="px-4 py-3 small text-uppercase fw-bold text-muted">Unified Shipping</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-4 py-4">
+                                    <p class="text-primary fw-bold mb-0">#ORD-90234</p>
+                                    <p class="text-muted small mb-0">Oct 24, 2023 • 14:30</p>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <p class="fw-bold mb-0">Sarah Jenkins</p>
+                                    <p class="text-muted small mb-0">s.jenkins@email.com</p>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary fs-5">flag</span>
+                                        <span class="small">London, UK</span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold">£145.00</span>
+                                        <span class="text-muted extra-small">₦290,000.00</span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="badge bg-warning bg-opacity-10 text-warning text-uppercase py-1 px-2">Pending</span>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <button class="btn btn-primary btn-sm fw-bold d-flex align-items-center gap-2 px-3 py-2">
+                                        <span class="material-symbols-outlined fs-6">print</span>
+                                        Generate Label
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4">
+                                    <p class="text-primary fw-bold mb-0">#ORD-90188</p>
+                                    <p class="text-muted small mb-0">Oct 24, 2023 • 11:15</p>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <p class="fw-bold mb-0">Chidi Okafor</p>
+                                    <p class="text-muted small mb-0">chidi.o@network.ng</p>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="material-symbols-outlined text-success fs-5">flag_circle</span>
+                                        <span class="small">Lagos, Nigeria</span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold">£520.00</span>
+                                        <span class="text-muted extra-small">₦1,040,000.00</span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="badge bg-primary bg-opacity-10 text-primary text-uppercase py-1 px-2">Processing</span>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <button class="btn btn-dark btn-sm fw-bold d-flex align-items-center gap-2 px-3 py-2">
+                                        <span class="material-symbols-outlined fs-6">visibility</span>
+                                        View Label
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-transparent border-top p-4 d-flex align-items-center justify-content-between">
+                    <p class="text-muted small mb-0">Showing 1 to 2 of 48 orders</p>
+                    <div class="pagination pagination-sm gap-2 mb-0">
+                        <button class="btn btn-outline-secondary btn-sm fw-bold" disabled>Previous</button>
+                        <button class="btn btn-primary btn-sm fw-bold px-3">1</button>
+                        <button class="btn btn-outline-secondary btn-sm fw-bold">2</button>
+                        <button class="btn btn-outline-secondary btn-sm fw-bold">3</button>
+                        <button class="btn btn-outline-secondary btn-sm fw-bold">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

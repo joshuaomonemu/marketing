@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor - Finance Dark</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --obsidian: #0a0a0a;
+            --card-dark: #141414;
+            --border-dark: #262626;
+        }
+        body {
+            background-color: var(--obsidian);
+            color: #fff;
+        }
+        .card {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Simplified Screen 8 -->
+    <header class="p-3 border-bottom border-dark bg-black">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h2 class="h5 fw-bold mb-0">Financial Overview</h2>
+            <button class="btn btn-primary btn-sm fw-bold">Request Payout</button>
+        </div>
+    </header>
+    <main class="container py-5">
+        <div class="row g-4 mb-4">
+            <div class="col-md-3"><div class="card p-4">Available Balance<br><h3>£12,450.00</h3></div></div>
+            <div class="col-md-3"><div class="card p-4">Pending Payouts<br><h3>£2,105.40</h3></div></div>
+        </div>
+        <div class="card p-4">
+            <h5 class="mb-4">Payout History</h5>
+            <table class="table table-dark table-hover mb-0">
+                <thead><tr><th>Payout ID</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody><tr><td>#PY-984421</td><td>£4,250.00</td><td class="text-success">Completed</td></tr></tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
